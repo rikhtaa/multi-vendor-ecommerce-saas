@@ -1088,3 +1088,7 @@ This separation allows each component to focus on a specific responsibility.
       │ ImageKit    → product media                       │
       └────────────────────────────────────────────────────┘
 ```
+
+## Author
+
+Rekhta
