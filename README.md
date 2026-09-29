@@ -8,6 +8,14 @@ The project uses **Express-based microservices**, **Next.js frontends**, **Mongo
 
 ---
 
+## Demo
+
+[▶ Watch a demo](https://drive.google.com/file/d/109zv8f6qhpLZWVEu5l__q2hKUgF8OP5P/view?usp=sharing)
+
+A walkthrough of the buyer, seller, and admin interfaces running together.
+
+---
+
 ## Architecture
 
 EShop follows a microservice-oriented architecture.
