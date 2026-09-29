@@ -1,0 +1,74 @@
+x-service: &service
+  env_file: .env.docker
+  restart: unless-stopped
+
+services:
+  api-gateway:
+    <<: *service
+    image: eshop-gateway
+    build:
+      context: .
+      dockerfile: apps/api-gateway/Dockerfile
+    ports: ["8080:8080"]      # only the gateway is exposed to the host
+    environment: { PORT: 8080 }
+    depends_on:
+      - auth-service
+      - product-service
+      - order-service
+      - admin-service
+      - chatting-service
+      - seller-service
+      - recommendation-service
+
+  auth-service:
+    <<: *service
+    image: eshop-auth
+    build: { context: ., dockerfile: apps/auth-service/Dockerfile }
+    environment: { PORT: 6001 }
+
+  product-service:
+    <<: *service
+    image: eshop-product
+    build: { context: ., dockerfile: apps/product-service/Dockerfile }
+    environment: { PORT: 6002 }
+
+  order-service:
+    <<: *service
+    image: eshop-order
+    build: { context: ., dockerfile: apps/order-service/Dockerfile }
+    environment: { PORT: 6004 }
+
+  admin-service:
+    <<: *service
+    image: eshop-admin
+    build: { context: ., dockerfile: apps/admin-service/Dockerfile }
+    environment: { PORT: 6005 }
+
+  chatting-service:
+    <<: *service
+    image: eshop-chatting
+    build: { context: ., dockerfile: apps/chatting-service/Dockerfile }
+    environment: { PORT: 6006 }
+
+  seller-service:
+    <<: *service
+    image: eshop-seller
+    build: { context: ., dockerfile: apps/seller-service/Dockerfile }
+    environment: { PORT: 6007 }
+
+  recommendation-service:
+    <<: *service
+    image: eshop-recommendation
+    build: { context: ., dockerfile: apps/recommendation-service/Dockerfile }
+    environment: { PORT: 6009 }
+
+  # Consumers: no ports, they only talk to Kafka
+  kafka-service:
+    <<: *service
+    image: eshop-kafka
+    build: { context: ., dockerfile: apps/kafka-service/Dockerfile }
+
+  logger-service:
+    <<: *service
+    image: eshop-logger
+    build: { context: ., dockerfile: apps/logger-service/Dockerfile }
